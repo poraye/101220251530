@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Mesesario ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.9;
+        }
+
+        .counter-section {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            animation: slideUp 1s ease-out;
+        }
+
+        .counter {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 30px;
+            border-radius: 15px;
+            min-width: 120px;
+        }
+
+        .time-number {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 1em;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        .memories-section {
+            margin: 60px 0;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .memory-card {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .memory-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .memory-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .memory-text {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        .love-message {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .love-message p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .hearts {
+            position: fixed;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .time-box {
+                min-width: 80px;
+                padding: 15px 20px;
+            }
+            
+            .time-number {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <header>
+            <h1>💕 Feliz Mesesario 💕</h1>
+            <p class="subtitle">3 años y4 Meses Juntos</p>
+        </header>
+
+        <div class="counter-section">
+            <h2>Tiempo que llevamos juntos</h2>
+            <div class="counter" id="counter">
+                <div class="time-box">
+                    <span class="time-number" id="months">0</span>
+                    <span class="time-label">Meses</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="days">0</span>
+                    <span class="time-label">Días</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="hours">0</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="minutes">0</span>
+                    <span class="time-label">Minutos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="memories-section">
+            <h2 class="section-title">✨ Nuestros Momentos ✨</h2>
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-icon">🌟</div>
+                    <h3 class="memory-title">Nuestro Primer Encuentro</h3>
+                    <p class="memory-text">El día que todo comenzó, cuando nuestros caminos se cruzaron y supimos que algo especial estaba por comenzar.</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">💑</div>
+                    <h3 class="memory-title">Primera Cita</h3>
+                    <p class="memory-text">Ese momento mágico lleno de nervios, risas y la certeza de que queríamos más momentos así.</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">🎉</div>
+                    <h3 class="memory-title">Aventuras Juntos</h3>
+                    <p class="memory-text">Cada llamada, cada risa compartida, cada momento que hemos vivido juntos ha sido increíble.</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">💝</div>
+                    <h3 class="memory-title">Pequeños Detalles</h3>
+                    <p class="memory-text">Los mensajes de buenos días, las llamadas nocturnas, cada detalle que hace nuestra relación especial.</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">🌈</div>
+                    <h3 class="memory-title">Superando Juntos</h3>
+                    <p class="memory-text">Los momentos difíciles que hemos enfrentado juntos nos han hecho más fuertes.</p>
+                </div>
+                
+                <div class="memory-card">
+                    <div class="memory-icon">🔮</div>
+                    <h3 class="memory-title">Nuestro Futuro</h3>
+                    <p class="memory-text">Todo lo que nos espera juntos, todas las aventuras que aún faltan por vivir.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="love-message">
+            <h2 class="section-title">💌 Para Ti 💌</h2>
+            <p>Estos 3 años y 4 meses han sido increíbles. Cada día a tu lado es una nueva aventura, una nueva razón para sonreír.</p>
+            <p>Gracias por ser parte de mi vida, por cada momento compartido, por cada risa, por cada abrazo.</p>
+            <p>Que vengan muchos meses más juntos, creando recuerdos inolvidables.</p>
+            <p><strong>Te quiero mucho ❤️</strong></p>
+        </div>
+
+        <footer>
+            <p>Hecho con 💕 para ti</p>
+            <p> 3 años y 4 meses y contando...</p>
+        </footer>
+    </div>
+
+    <script>
+        // Configura aquí la fecha de inicio de su relación
+        // Formato: Año, Mes (0-11, donde 0 = Enero), Día, Hora, Minuto
+        const startDate = new Date(2022, 7, 10, 0, 0, 0); // Ejemplo: 10 de agosto de 2022
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const minutes = Math.floor(diff / 1000 / 60);
+            const hours = Math.floor(minutes / 60);
+            const days = Math.floor(hours / 24);
+            const months = Math.floor(days / 30.44); // Promedio de días por mes
+
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+        }
+
+        // Crear corazones flotantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 60000); // Actualizar cada minuto
+        createHearts();
+    </script>
+</body>
+</html>
